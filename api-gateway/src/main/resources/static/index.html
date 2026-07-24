@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Insurance Portal</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Car Insurance Portal</a>
+      <nav>
+        <a href="index.html" data-page="home">Home</a>
+        <a href="customers.html" data-page="customers">Customers</a>
+        <a href="policies.html" data-page="policies">Policies</a>
+        <a href="agents.html" data-page="agents">Agents</a>
+        <a href="claims.html" data-page="claims">Claims</a>
+        <a href="assistant.html" data-page="assistant">Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Car Insurance Portal</h1>
+      <p>Manage policyholders, vehicles, policies, agents, and claims across the platform's microservices from a single screen.</p>
+    </div>
+
+    <div class="tile-grid">
+      <a class="tile" href="customers.html">
+        <h3>Customers</h3>
+        <p>Look up policyholders, view their vehicles, and register new customers.</p>
+      </a>
+      <a class="tile" href="policies.html">
+        <h3>Policies</h3>
+        <p>Search a customer's policies, issue new ones, and update policy status.</p>
+      </a>
+      <a class="tile" href="agents.html">
+        <h3>Agents</h3>
+        <p>Browse licensed agents by state or product line, or add a new agent.</p>
+      </a>
+      <a class="tile" href="claims.html">
+        <h3>Claims</h3>
+        <p>File claims, track their status and payout, and view the claim timeline.</p>
+      </a>
+      <a class="tile" href="assistant.html">
+        <h3>Assistant</h3>
+        <p>Ask the GenAI assistant questions, optionally scoped to a specific customer.</p>
+      </a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a href="http://localhost:8761">Eureka</a>
+    <a href="http://localhost:9090">Admin Server</a>
+    <a href="http://localhost:3030">Grafana</a>
+    <a href="http://localhost:9411/zipkin/">Zipkin</a>
+    <a href="/actuator/health">Gateway health</a>
+  </footer>
+
+  <script src="js/api.js"></script>
+</body>
+</html>

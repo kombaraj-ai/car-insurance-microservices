@@ -1,0 +1,33 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'api-gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['api-gateway:8080']
+
+  - job_name: 'customers-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['customers-service:8081']
+
+  - job_name: 'policies-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['policies-service:8082']
+
+  - job_name: 'agents-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['agents-service:8083']
+
+  - job_name: 'claims-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['claims-service:8084']
+
+  - job_name: 'genai-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['genai-service:8085']

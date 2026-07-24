@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Detail - Car Insurance Portal</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="customers">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Car Insurance Portal</a>
+      <nav>
+        <a href="index.html" data-page="home">Home</a>
+        <a href="customers.html" data-page="customers">Customers</a>
+        <a href="policies.html" data-page="policies">Policies</a>
+        <a href="agents.html" data-page="agents">Agents</a>
+        <a href="claims.html" data-page="claims">Claims</a>
+        <a href="assistant.html" data-page="assistant">Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <p><a href="customers.html">&larr; Back to customers</a></p>
+    <div class="page-header">
+      <h1 id="title">Customer</h1>
+      <div>
+        <a class="btn btn-sm" id="link-policies" href="#">View policies</a>
+        <a class="btn btn-sm" id="link-claims" href="#">View claims</a>
+        <a class="btn btn-sm" id="link-assistant" href="#">Ask assistant</a>
+      </div>
+    </div>
+
+    <div id="alert"></div>
+
+    <div class="card">
+      <h2>Profile</h2>
+      <div id="profile" class="muted">Loading…</div>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="edit-toggle">Edit</button>
+      </div>
+      <form id="edit-form" style="display:none; margin-top:1rem;">
+        <div class="form-grid">
+          <div class="field"><label>First name</label><input name="firstName" required></div>
+          <div class="field"><label>Last name</label><input name="lastName" required></div>
+          <div class="field"><label>Date of birth</label><input type="date" name="dateOfBirth"></div>
+          <div class="field"><label>License number</label><input name="licenseNumber"></div>
+          <div class="field"><label>Address</label><input name="address"></div>
+          <div class="field"><label>City</label><input name="city"></div>
+          <div class="field"><label>State</label><input name="state" maxlength="2" style="text-transform:uppercase"></div>
+          <div class="field"><label>ZIP</label><input name="zip"></div>
+          <div class="field"><label>Phone</label><input name="phone"></div>
+          <div class="field"><label>Email</label><input type="email" name="email"></div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Vehicles</h2>
+      <table class="table">
+        <thead><tr><th>VIN</th><th>Make</th><th>Model</th><th>Year</th><th>Plate</th></tr></thead>
+        <tbody id="vehicle-rows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+      </table>
+
+      <form id="vehicle-form" style="margin-top:1rem;">
+        <div class="form-grid">
+          <div class="field"><label>VIN</label><input name="vin" required maxlength="17" style="text-transform:uppercase"></div>
+          <div class="field"><label>Make</label><input name="make" required></div>
+          <div class="field"><label>Model</label><input name="model" required></div>
+          <div class="field"><label>Year</label><input type="number" name="year" min="1900" max="2100"></div>
+          <div class="field"><label>License plate</label><input name="licensePlate"></div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Add vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/customer-detail.js"></script>
+</body>
+</html>

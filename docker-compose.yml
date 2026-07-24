@@ -1,0 +1,121 @@
+services:
+  config-server:
+    build: ./config-server
+    image: car-insurance/config-server
+    ports:
+      - "8888:8888"
+
+  discovery-server:
+    build: ./discovery-server
+    image: car-insurance/discovery-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    ports:
+      - "8761:8761"
+    depends_on:
+      - config-server
+
+  admin-server:
+    build: ./admin-server
+    image: car-insurance/admin-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    ports:
+      - "9090:9090"
+    depends_on:
+      - discovery-server
+
+  api-gateway:
+    build: ./api-gateway
+    image: car-insurance/api-gateway
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - ZIPKIN_HOST=zipkin
+    ports:
+      - "8080:8080"
+    depends_on:
+      - discovery-server
+
+  customers-service:
+    build: ./customers-service
+    image: car-insurance/customers-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - ZIPKIN_HOST=zipkin
+    ports:
+      - "8081:8081"
+    depends_on:
+      - discovery-server
+
+  policies-service:
+    build: ./policies-service
+    image: car-insurance/policies-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - ZIPKIN_HOST=zipkin
+    ports:
+      - "8082:8082"
+    depends_on:
+      - discovery-server
+
+  agents-service:
+    build: ./agents-service
+    image: car-insurance/agents-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - ZIPKIN_HOST=zipkin
+    ports:
+      - "8083:8083"
+    depends_on:
+      - discovery-server
+
+  claims-service:
+    build: ./claims-service
+    image: car-insurance/claims-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - ZIPKIN_HOST=zipkin
+    ports:
+      - "8084:8084"
+    depends_on:
+      - discovery-server
+      - policies-service
+      - agents-service
+
+  genai-service:
+    build: ./genai-service
+    image: car-insurance/genai-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - ZIPKIN_HOST=zipkin
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-demo-key-not-set}
+    ports:
+      - "8085:8085"
+    depends_on:
+      - discovery-server
+      - customers-service
+      - policies-service
+      - claims-service
+
+  zipkin:
+    image: openzipkin/zipkin:latest
+    ports:
+      - "9411:9411"
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9091:9090"
+
+  grafana:
+    image: grafana/grafana:latest
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning
+    ports:
+      - "3030:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus

@@ -1,0 +1,7 @@
+# Shared config served to every client that does `spring.config.import: configserver:...`.
+# Per-service files (e.g. customers-service.yml) would override these and are picked up
+# automatically by spring.application.name - none are needed yet since each service ships
+# sane local defaults, but this file proves the centralized-config wiring is live end to end.
+info:
+  company: Car Insurance Co. (reference architecture)
+  config-source: config-server
